@@ -1,0 +1,5 @@
+{
+  "name": "CB PHOTO MAGIC",
+  "description": "En app för att redigera foton med AI. Byt ansikten, frisyrer, kläder, ögonfärg och bakgrunder med hjälp av Gemini.",
+  "requestFramePermissions": []
+}
