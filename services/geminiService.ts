@@ -35,7 +35,21 @@ export const editImage = async (prompt: string, images: string[]): Promise<strin
             },
         });
 
-        for (const part of response.candidates[0].content.parts) {
+        if (!response.candidates || response.candidates.length === 0) {
+            const blockReason = response.promptFeedback?.blockReason;
+            if (blockReason) {
+                throw new Error(`Bildgenereringen blockerades på grund av: ${blockReason}. Prova en annan bild eller prompt.`);
+            }
+            throw new Error("Inget bildsvar mottogs från API:et. Svaret kan ha blockerats.");
+        }
+        
+        const candidate = response.candidates[0];
+
+        if (!candidate.content || !candidate.content.parts) {
+            throw new Error("Inget bildinnehåll hittades i API-svaret.");
+        }
+
+        for (const part of candidate.content.parts) {
             if (part.inlineData) {
               const base64ImageBytes: string = part.inlineData.data;
               const mimeType = part.inlineData.mimeType;
@@ -46,6 +60,10 @@ export const editImage = async (prompt: string, images: string[]): Promise<strin
 
     } catch (error) {
         console.error("Fel vid bildgenerering:", error);
-        throw new Error("Kunde inte generera bilden. Försök igen.");
+        // Re-throw specific, user-friendly errors, otherwise a generic one.
+        if (error instanceof Error && (error.message.includes("blockerades") || error.message.includes("mottogs från API:et") || error.message.includes("hittades i API-svaret"))) {
+            throw error;
+        }
+        throw new Error("Kunde inte generera bilden. Ett oväntat fel inträffade.");
     }
 };

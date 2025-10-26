@@ -1,4 +1,3 @@
-
 import React, { useRef } from 'react';
 import { IconUpload } from './Icons';
 
@@ -23,7 +22,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onImageUpload, ima
   };
 
   return (
-    <div className="bg-gray-800 border-2 border-dashed border-gray-600 rounded-xl p-6 text-center transition-all duration-300 hover:border-indigo-500 hover:bg-gray-800/50 cursor-pointer" onClick={handleClick}>
+    <div className={`bg-gray-800 border-2 border-dashed border-gray-600 rounded-xl p-6 text-center transition-all duration-300 hover:border-indigo-500 hover:bg-gray-800/50 cursor-pointer ${image ? '' : 'col-span-1 md:col-span-2'}`} onClick={handleClick}>
       <input
         type="file"
         ref={fileInputRef}

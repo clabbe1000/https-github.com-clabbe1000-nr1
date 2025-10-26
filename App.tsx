@@ -4,6 +4,7 @@ import { ImageUploader } from './components/ImageUploader';
 import { EditControls } from './components/EditControls';
 import { ImageViewer } from './components/ImageViewer';
 import { Spinner } from './components/Spinner';
+import { Instructions } from './components/Instructions';
 import { editImage } from './services/geminiService';
 import type { EditMode } from './types';
 import { fileToBase64 } from './utils/fileUtils';
@@ -125,8 +126,10 @@ const App: React.FC = () => {
             </div>
           )}
 
+          {!image1 && <Instructions />}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <ImageUploader onImageUpload={handleImage1Upload} image={image1} title="Originalbild 1" />
+            <ImageUploader onImageUpload={handleImage1Upload} image={image1} title="Ladda upp bild" />
             {editMode === 'faceSwap' && <ImageUploader onImageUpload={handleImage2Upload} image={image2} title="Originalbild 2"/>}
           </div>
 

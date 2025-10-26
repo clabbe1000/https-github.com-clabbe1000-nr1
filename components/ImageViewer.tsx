@@ -1,6 +1,6 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { IconDownload, IconArrowRight } from './Icons';
+import { AdjustmentControls } from './AdjustmentControls';
 
 
 interface ImageViewerProps {
@@ -9,7 +9,15 @@ interface ImageViewerProps {
 }
 
 export const ImageViewer: React.FC<ImageViewerProps> = ({ originalImage, editedImage }) => {
+  const [brightness, setBrightness] = useState(100);
+  const [contrast, setContrast] = useState(100);
+
   if (!editedImage) return null;
+
+  const resetAdjustments = () => {
+    setBrightness(100);
+    setContrast(100);
+  };
 
   return (
     <div className="bg-gray-800 rounded-xl p-6 space-y-6 shadow-2xl">
@@ -25,9 +33,21 @@ export const ImageViewer: React.FC<ImageViewerProps> = ({ originalImage, editedI
                 <IconArrowRight className="w-12 h-12 text-indigo-500" />
             </div>
 
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-center gap-4">
                 <h3 className="font-semibold text-indigo-400">Efter</h3>
-                <img src={editedImage} alt="Redigerad" className="w-full rounded-lg shadow-lg border-2 border-indigo-500" />
+                <img 
+                    src={editedImage} 
+                    alt="Redigerad" 
+                    className="w-full rounded-lg shadow-lg border-2 border-indigo-500 transition-all duration-200"
+                    style={{ filter: `brightness(${brightness}%) contrast(${contrast}%)` }}
+                />
+                <AdjustmentControls
+                    brightness={brightness}
+                    contrast={contrast}
+                    onBrightnessChange={setBrightness}
+                    onContrastChange={setContrast}
+                    onReset={resetAdjustments}
+                />
             </div>
 
         </div>

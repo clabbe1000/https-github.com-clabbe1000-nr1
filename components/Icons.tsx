@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 type IconProps = {
@@ -62,5 +61,11 @@ export const IconLandscape: React.FC<IconProps> = ({ className }) => (
 export const IconPhotoEdit: React.FC<IconProps> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
       <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0L21.75 15.75M2.25 12.875l.47-1.04a2.25 2.25 0 0 1 2.05-1.295h14.46a2.25 2.25 0 0 1 2.05 1.295l.47 1.04M2.25 12.875V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-5.125m-19.5 0v-2.625c0-.621.504-1.125 1.125-1.125h17.25c.621 0 1.125.504 1.125 1.125v2.625" />
+    </svg>
+);
+
+export const IconArrowCounterClockwise: React.FC<IconProps> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
     </svg>
 );
